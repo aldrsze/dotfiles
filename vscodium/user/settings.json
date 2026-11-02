@@ -1,0 +1,46 @@
+{
+  "workbench.layoutControl.enabled": false,
+  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.startupEditor": "none",
+  "security.workspace.trust.enabled": false,
+  "workbench.preferredHighContrastLightColorTheme": "Light Modern",
+  "workbench.iconTheme": "vs-minimal",
+  "workbench.tree.enableStickyScroll": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.fontSize": 16,
+  "files.autoSave": "afterDelay",
+  "editor.glyphMargin": false,
+  "workbench.activityBar.location": "hidden",
+  "workbench.editor.showTabs": "none",
+  "workbench.navigationControl.enabled": false,
+  "window.commandCenter": false,
+  "window.menuBarVisibility": "compact",
+  "workbench.colorTheme": "Light Modern",
+
+  // Let VSCodium keep all Ctrl shortcuts (Ctrl+P, Ctrl+F, Ctrl+W, ...)
+  "vim.useCtrlKeys": false,
+  "vim.handleKeys": {
+    "<C-p>": false,
+    "<C-c>": false,
+    "<C-v>": false,
+    "<C-f>": false,
+    "<C-w>": false,
+    "<C-b>": false,
+    "<C-a>": false
+  },
+
+  // Quality of life
+  "vim.leader": "<space>",
+  "vim.hlsearch": true,
+  "vim.useSystemClipboard": true,
+
+  // jk to leave insert mode
+  "vim.insertModeKeyBindings": [
+    { "before": ["j", "k"], "after": ["<Esc>"] }
+  ],
+  "terminal.integrated.fontSize": 18,
+  "terminal.integrated.stickyScroll.enabled": false
+}
