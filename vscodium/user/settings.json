@@ -1,11 +1,10 @@
 {
   "workbench.layoutControl.enabled": false,
-  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.editor.editorActionsLocation": "default",
   "workbench.browser.showInTitleBar": false,
   "workbench.startupEditor": "none",
   "security.workspace.trust.enabled": false,
   "workbench.preferredHighContrastLightColorTheme": "Light Modern",
-  "workbench.iconTheme": "vs-minimal",
   "workbench.tree.enableStickyScroll": false,
   "editor.stickyScroll.enabled": false,
   "editor.minimap.enabled": false,
@@ -13,13 +12,12 @@
   "editor.fontSize": 16,
   "files.autoSave": "afterDelay",
   "editor.glyphMargin": false,
-  "workbench.activityBar.location": "hidden",
-  "workbench.editor.showTabs": "none",
+  "workbench.activityBar.location": "top",
+  "workbench.editor.showTabs": "single",
   "workbench.navigationControl.enabled": false,
-  "window.commandCenter": false,
-  "window.menuBarVisibility": "compact",
-  "workbench.colorTheme": "Light Modern",
-
+  "window.menuBarVisibility": "classic",
+  "workbench.colorTheme": "Solarized Light",
+  "terminal.external.windowsExec": "wt.exe",
   // Let VSCodium keep all Ctrl shortcuts (Ctrl+P, Ctrl+F, Ctrl+W, ...)
   "vim.useCtrlKeys": false,
   "vim.handleKeys": {
@@ -31,16 +29,33 @@
     "<C-b>": false,
     "<C-a>": false
   },
-
   // Quality of life
   "vim.leader": "<space>",
   "vim.hlsearch": true,
   "vim.useSystemClipboard": true,
-
   // jk to leave insert mode
   "vim.insertModeKeyBindings": [
-    { "before": ["j", "k"], "after": ["<Esc>"] }
+    {
+      "before": [
+        "j",
+        "k"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    }
   ],
-  "terminal.integrated.fontSize": 18,
-  "terminal.integrated.stickyScroll.enabled": false
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.explorerKind": "external",
+  "editor.mouseWheelZoom": true,
+  "terminal.integrated.mouseWheelZoom": true,
+  "dotnetAcquisitionExtension.existingDotnetPath": [
+    {
+      "extensionId": "ms-dotnettools.csharp",
+      "path": "C:/Program Files/dotnet",
+      "type": "sdk"
+    }
+  ],
+  "redhat.telemetry.enabled": false,
+  "terminal.integrated.fontSize": 12,
 }
