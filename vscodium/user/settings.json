@@ -16,7 +16,7 @@
   "workbench.editor.showTabs": "single",
   "workbench.navigationControl.enabled": false,
   "window.menuBarVisibility": "classic",
-  "workbench.colorTheme": "Solarized Light",
+  "workbench.colorTheme": "Dark Modern",
   "terminal.external.windowsExec": "wt.exe",
   // Let VSCodium keep all Ctrl shortcuts (Ctrl+P, Ctrl+F, Ctrl+W, ...)
   "vim.useCtrlKeys": false,

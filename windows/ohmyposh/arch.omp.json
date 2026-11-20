@@ -1,0 +1,86 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "template": "["
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "#1793d1",
+          "template": "{{ .UserName }}@{{ .HostName }} "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "properties": {
+            "style": "folder"
+          },
+          "template": "{{ .Path }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#98c379",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#e5c07b{{ end }}"
+          ],
+          "properties": {
+            "fetch_status": true
+          },
+          "template": " ({{ .HEAD }}{{ if .Working.Changed }} *{{ end }}{{ if .Staging.Changed }} +{{ end }}{{ if gt .Ahead 0 }} ↑{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} ↓{{ .Behind }}{{ end }})"
+        },
+        {
+          "type": "dotnet",
+          "style": "plain",
+          "foreground": "#c678dd",
+          "template": " dotnet:{{ .Major }}.{{ .Minor }}"
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#ffffff",
+          "foreground_templates": [
+            "{{ if ne .Code 0 }}#e06c75{{ end }}"
+          ],
+          "template": "]$"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#abb2bf",
+          "properties": {
+            "threshold": 2000,
+            "style": "roundrock"
+          },
+          "template": "{{ .FormattedMs }} "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#5c6370",
+          "properties": {
+            "time_format": "03:04 PM"
+          },
+          "template": "{{ .CurrentDate | date .Format }}"
+        }
+      ]
+    }
+  ]
+}
