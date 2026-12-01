@@ -1,7 +1,9 @@
-# Suggestions from my own history, plus the plugin predictions.
-Import-Module Microsoft.PowerShell.Predictor
-Set-PSReadLineOption -PredictionSource HistoryAndPlugin
+# Suggestions from my own history.
+Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+
+# Tab-completion menus for common tools.
+Import-Module PSCompletions
 
 # eza instead of the plain directory listing.
 function eza { eza.exe -l --git -h --icons @args }

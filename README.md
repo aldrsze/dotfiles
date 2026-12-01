@@ -53,11 +53,13 @@ copies, because symlinks there need admin rights.
 
 - Windows Terminal: JetBrainsMono Nerd Font, PowerShell 7 as the default
   profile, acrylic background at 50% opacity, tabs and title bar hidden
-- PowerShell 7: PSReadLine history and plugin predictions, Tab menu complete,
+- PowerShell 7: PSReadLine history predictions, PSCompletions Tab menus,
   `eza` as `ls`, `zoxide` for `z <folder>` jumps
 - Oh My Posh prompt: user@host, path, git branch with dirty markers, `>` turns
   red after a failed command
 - Windows PowerShell 5.1 gets the same profile minus `eza`
+- PSCompletions adds Tab menus for git, winget, oh-my-posh, eza, fd, rg, bat,
+  fzf, zoxide, gh, delta, nvim, dotnet, pwsh, opencode and wt
 - `windows/packages.md` lists the versions installed on this machine
 
 The package script also installs six tools:

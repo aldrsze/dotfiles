@@ -1,6 +1,5 @@
-# Suggestions from my own history, plus the plugin predictions.
-Import-Module Microsoft.PowerShell.Predictor
-Set-PSReadLineOption -PredictionSource HistoryAndPlugin
+# Suggestions from my own history.
+Set-PSReadLineOption -PredictionSource History
 
 # Prompt from Oh My Posh, so it has to be last.
 oh-my-posh init pwsh --config "$env:USERPROFILE\.config\ohmyposh\arch.omp.json" | Invoke-Expression

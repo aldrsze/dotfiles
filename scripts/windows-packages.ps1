@@ -47,14 +47,16 @@ function Install-PSModule {
     Install-Module $Name -Scope CurrentUser -Force
 }
 
-# Smarter predictions than history alone.
-Install-PSModule "Microsoft.PowerShell.Predictor"
+# Tab-completion menus for common tools.
+Install-PSModule "PSCompletions"
 
-# Windows PowerShell 5.1 only reads modules from its own folder, so install
-# a second copy there.
-$winpsModule = "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\Microsoft.PowerShell.Predictor"
-if (-not (Test-Path $winpsModule)) {
-    powershell.exe -NoProfile -Command "Install-Module Microsoft.PowerShell.Predictor -Scope CurrentUser -Force"
+# Which tools get a Tab menu. Add or remove names here.
+$completionTools = "git", "winget", "oh-my-posh", "eza", "fd", "rg", "bat",
+    "fzf", "zoxide", "gh", "delta", "nvim", "dotnet", "pwsh", "opencode", "wt"
+
+Import-Module PSCompletions
+foreach ($tool in $completionTools) {
+    psc add $tool | Out-Null
 }
 
 # Settings the tools need before they are useful.
