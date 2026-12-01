@@ -53,17 +53,19 @@ have, then runs `fc-cache -fv` so the Nerd Font is picked up.
 - **Terminal**: Windows Terminal (`windows/windows-terminal/settings.json`)
   - JetBrainsMono Nerd Font as the default font
   - PowerShell 7 as the default profile
-  - `elevate: true`, tabs hidden, title bar hidden
+  - Acrylic background at 50% opacity, 10px padding
+  - Tabs and title bar hidden
 - **Shell**: PowerShell 7 (`windows/powershell/pwsh/Microsoft.PowerShell_profile.ps1`)
-  - PSReadLine history-based predictions
-  - Terminal-Icons
-  - Oh My Posh prompt
-  - `eza` aliased to `ls` (long, git, human-readable, icons)
+  - PSReadLine history predictions, Tab for menu complete
+  - `zoxide` for `z <folder>` jumps, `eza` aliased to `ls`
 - **Windows PowerShell 5.1**: `windows/powershell/windows-powershell/Microsoft.PowerShell_profile.ps1`
   - Same setup minus the `eza` alias
 - **Prompt**: Oh My Posh theme (`windows/ohmyposh/arch.omp.json`)
-  - User@host, path, git status, dotnet version, exit code
-  - Right side: command duration and clock
+  - User@host, path, git branch with dirty markers, `>` turns red on a failed command
+- **Learning tools**, installed by `windows-packages.ps1`
+  - `tldr` short command examples, `bat` readable files, `delta` readable
+    diffs, `fzf` fuzzy finding, `zoxide` fast folder jumping, `gh` GitHub
+    from the terminal
 - **Editor**: VSCodium (`windows/vscodium/user/settings.json`)
   - Dark Modern theme, tabs in single mode, Vim extension
     with `jk` to escape
@@ -82,8 +84,9 @@ $HOME\dotfiles\scripts\windows-setup.ps1
 ```
 
 `windows-packages.ps1` installs the tools with `winget` and skips the ones you already
-have. The JetBrainsMono Nerd Font is one of them; without it the Oh My Posh
-arrows and Terminal-Icons glyphs render as boxes.
+have, then sets `delta` as git's pager and downloads the `tldr` pages. The
+JetBrainsMono Nerd Font is one of them; without it the `eza` icons
+and Oh My Posh arrows render as boxes.
 
 Restart Windows Terminal afterwards so the new font and profile are used.
 
