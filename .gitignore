@@ -1,12 +1,15 @@
 # Ignore downloaded/installed Vim plugins and servers
-.vim/plugged/
-.vim/lsp/
+shared/.vim/plugged/
+shared/.vim/lsp/
 
 # Ignore Vim netrw history and swap files
-.vim/.netrwhist
+shared/.vim/.netrwhist
 *.swp
 *.swo
 *~
+
+# Ignore backups made by the setup scripts
+*.bak
 
 # Ignore OS-specific/general garbage
 .DS_Store

@@ -2,6 +2,9 @@
 
 Tools the terminal setup depends on, installed with winget.
 
+`scripts/windows-packages.ps1` runs the commands below and skips what is already
+installed.
+
 ## Install everything
 
 ```powershell

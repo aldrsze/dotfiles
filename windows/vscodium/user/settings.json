@@ -1,3 +1,5 @@
+// Windows copy of shared/vscodium/user/settings.json.
+// Keep the two files in sync; only the Windows-only keys at the bottom differ.
 {
   "workbench.layoutControl.enabled": false,
   "workbench.editor.editorActionsLocation": "default",
@@ -17,7 +19,6 @@
   "workbench.navigationControl.enabled": false,
   "window.menuBarVisibility": "classic",
   "workbench.colorTheme": "Dark Modern",
-  "terminal.external.windowsExec": "wt.exe",
   // Let VSCodium keep all Ctrl shortcuts (Ctrl+P, Ctrl+F, Ctrl+W, ...)
   "vim.useCtrlKeys": false,
   "vim.handleKeys": {
@@ -49,13 +50,16 @@
   "terminal.explorerKind": "external",
   "editor.mouseWheelZoom": true,
   "terminal.integrated.mouseWheelZoom": true,
+  "redhat.telemetry.enabled": false,
+  "terminal.integrated.fontSize": 12,
+  // Windows-only: open the external terminal with Windows Terminal.
+  "terminal.external.windowsExec": "wt.exe",
+  // Windows-only: where the C# extension finds the .NET SDK.
   "dotnetAcquisitionExtension.existingDotnetPath": [
     {
       "extensionId": "ms-dotnettools.csharp",
       "path": "C:/Program Files/dotnet",
       "type": "sdk"
     }
-  ],
-  "redhat.telemetry.enabled": false,
-  "terminal.integrated.fontSize": 12,
+  ]
 }

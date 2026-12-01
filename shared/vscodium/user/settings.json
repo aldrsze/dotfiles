@@ -1,0 +1,53 @@
+{
+  "workbench.layoutControl.enabled": false,
+  "workbench.editor.editorActionsLocation": "default",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.startupEditor": "none",
+  "security.workspace.trust.enabled": false,
+  "workbench.preferredHighContrastLightColorTheme": "Light Modern",
+  "workbench.tree.enableStickyScroll": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.fontSize": 16,
+  "files.autoSave": "afterDelay",
+  "editor.glyphMargin": false,
+  "workbench.activityBar.location": "top",
+  "workbench.editor.showTabs": "single",
+  "workbench.navigationControl.enabled": false,
+  "window.menuBarVisibility": "classic",
+  "workbench.colorTheme": "Dark Modern",
+  // Let VSCodium keep all Ctrl shortcuts (Ctrl+P, Ctrl+F, Ctrl+W, ...)
+  "vim.useCtrlKeys": false,
+  "vim.handleKeys": {
+    "<C-p>": false,
+    "<C-c>": false,
+    "<C-v>": false,
+    "<C-f>": false,
+    "<C-w>": false,
+    "<C-b>": false,
+    "<C-a>": false
+  },
+  // Quality of life
+  "vim.leader": "<space>",
+  "vim.hlsearch": true,
+  "vim.useSystemClipboard": true,
+  // jk to leave insert mode
+  "vim.insertModeKeyBindings": [
+    {
+      "before": [
+        "j",
+        "k"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    }
+  ],
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.explorerKind": "external",
+  "editor.mouseWheelZoom": true,
+  "terminal.integrated.mouseWheelZoom": true,
+  "redhat.telemetry.enabled": false,
+  "terminal.integrated.fontSize": 12
+}
