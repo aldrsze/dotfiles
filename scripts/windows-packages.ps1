@@ -34,6 +34,29 @@ Install-WingetPackage "ajeetdsouza.zoxide"
 Install-WingetPackage "GitHub.cli"
 Install-WingetPackage "dandavison.delta"
 
+# PowerShell modules that are not on winget.
+function Install-PSModule {
+    param([string]$Name)
+
+    $found = Get-Module -ListAvailable $Name
+    if ($found) {
+        Write-Host "already installed: $Name"
+        return
+    }
+
+    Install-Module $Name -Scope CurrentUser -Force
+}
+
+# Smarter predictions than history alone.
+Install-PSModule "Microsoft.PowerShell.Predictor"
+
+# Windows PowerShell 5.1 only reads modules from its own folder, so install
+# a second copy there.
+$winpsModule = "$env:USERPROFILE\Documents\WindowsPowerShell\Modules\Microsoft.PowerShell.Predictor"
+if (-not (Test-Path $winpsModule)) {
+    powershell.exe -NoProfile -Command "Install-Module Microsoft.PowerShell.Predictor -Scope CurrentUser -Force"
+}
+
 # Settings the tools need before they are useful.
 git config --global core.pager delta
 tldr --update

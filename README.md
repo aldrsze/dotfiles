@@ -53,8 +53,8 @@ copies, because symlinks there need admin rights.
 
 - Windows Terminal: JetBrainsMono Nerd Font, PowerShell 7 as the default
   profile, acrylic background at 50% opacity, tabs and title bar hidden
-- PowerShell 7: PSReadLine history predictions, Tab menu complete, `eza` as
-  `ls`, `zoxide` for `z <folder>` jumps
+- PowerShell 7: PSReadLine history and plugin predictions, Tab menu complete,
+  `eza` as `ls`, `zoxide` for `z <folder>` jumps
 - Oh My Posh prompt: user@host, path, git branch with dirty markers, `>` turns
   red after a failed command
 - Windows PowerShell 5.1 gets the same profile minus `eza`
