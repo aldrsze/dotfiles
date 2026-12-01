@@ -1,43 +1,9 @@
 # Dotfiles
 
-My personal configuration files for Arch Linux (i3wm) and Windows
-(Windows Terminal + PowerShell 7 + VSCodium).
+Configs for Arch Linux (i3wm) and Windows (Windows Terminal + PowerShell 7),
+plus the scripts that put them in place. I use both daily.
 
-```
-linux/     Arch Linux: i3, polybar, alacritty, rofi, btop, cava, bash, xinit
-windows/   Windows Terminal, PowerShell, Oh My Posh, VSCodium
-shared/    Vim, Neovim and the common VSCodium settings, used on both systems
-scripts/   Every install script, in one place
-```
-
-All scripts live in `scripts/`:
-
-| Script | What it does |
-| --- | --- |
-| `scripts/linux-packages.sh` | Installs the Arch packages with `pacman` |
-| `scripts/linux-setup.sh` | Links the Linux configs into `$HOME`, then runs the shared setup |
-| `scripts/windows-packages.ps1` | Installs the tools with `winget` |
-| `scripts/windows-setup.ps1` | Copies the Windows configs into place, then runs the shared setup |
-| `scripts/shared-setup.sh` | Links Vim and Neovim into `$HOME` (Linux) |
-| `scripts/shared-setup.ps1` | Copies Vim and Neovim into place (Windows) |
-
-`linux-setup.sh` links files with symlinks, so editing the repo edits the live
-config. `windows-setup.ps1` copies files instead, because Windows symlinks need
-admin rights. Both move anything they replace to `<name>.bak` first.
-
-## Linux (Arch, i3wm)
-
-- **Window Manager**: i3wm (`linux/.config/i3`)
-- **Status Bar**: Polybar (`linux/.config/polybar`)
-- **Terminal Emulator**: Alacritty (`linux/.config/alacritty`)
-- **App Launcher**: Rofi (`linux/.config/rofi`)
-- **System Monitor**: Btop (`linux/.config/btop`)
-- **Audio Visualizer**: Cava (`linux/.config/cava`)
-- **Shell & Init**: Bash (`linux/.bashrc`) & Xinit (`linux/.xinitrc`)
-- **Text Editors**: Vim & Neovim (`shared/.vim`, `shared/.config/nvim`)
-- **Editor**: VSCodium (`shared/vscodium/user/settings.json`)
-
-Install:
+## Install
 
 ```bash
 git clone https://github.com/aldrsze/dotfiles.git ~/dotfiles
@@ -45,69 +11,75 @@ git clone https://github.com/aldrsze/dotfiles.git ~/dotfiles
 ~/dotfiles/scripts/linux-setup.sh
 ```
 
-`linux-packages.sh` installs the packages with `pacman`, skips the ones you already
-have, then runs `fc-cache -fv` so the Nerd Font is picked up.
-
-## Windows
-
-- **Terminal**: Windows Terminal (`windows/windows-terminal/settings.json`)
-  - JetBrainsMono Nerd Font as the default font
-  - PowerShell 7 as the default profile
-  - Acrylic background at 50% opacity, 10px padding
-  - Tabs and title bar hidden
-- **Shell**: PowerShell 7 (`windows/powershell/pwsh/Microsoft.PowerShell_profile.ps1`)
-  - PSReadLine history predictions, Tab for menu complete
-  - `zoxide` for `z <folder>` jumps, `eza` aliased to `ls`
-- **Windows PowerShell 5.1**: `windows/powershell/windows-powershell/Microsoft.PowerShell_profile.ps1`
-  - Same setup minus the `eza` alias
-- **Prompt**: Oh My Posh theme (`windows/ohmyposh/arch.omp.json`)
-  - User@host, path, git branch with dirty markers, `>` turns red on a failed command
-- **Learning tools**, installed by `windows-packages.ps1`
-  - `tldr` short command examples, `bat` readable files, `delta` readable
-    diffs, `fzf` fuzzy finding, `zoxide` fast folder jumping, `gh` GitHub
-    from the terminal
-- **Editor**: VSCodium (`windows/vscodium/user/settings.json`)
-  - Dark Modern theme, tabs in single mode, Vim extension
-    with `jk` to escape
-  - Full copy of the shared settings plus the Windows-only keys:
-    `terminal.external.windowsExec` (`wt.exe`) and
-    `dotnetAcquisitionExtension.existingDotnetPath` (`C:/Program Files/dotnet`)
-- **Packages**: `scripts/windows-packages.ps1` installs them with `winget`;
-  `windows/packages.md` lists the versions on this machine
-
-Install:
-
 ```powershell
-git clone https://github.com/<your-username>/dotfiles.git $HOME\dotfiles
+git clone https://github.com/aldrsze/dotfiles.git $HOME\dotfiles
 $HOME\dotfiles\scripts\windows-packages.ps1
 $HOME\dotfiles\scripts\windows-setup.ps1
 ```
 
-`windows-packages.ps1` installs the tools with `winget` and skips the ones you already
-have, then sets `delta` as git's pager and downloads the `tldr` pages. The
-JetBrainsMono Nerd Font is one of them; without it the `eza` icons
-and Oh My Posh arrows render as boxes.
+Both are safe to run twice. Anything they replace is moved to `<name>.bak`
+first. Restart the terminal when they finish.
 
-Restart Windows Terminal afterwards so the new font and profile are used.
+## Layout
 
-## Shared (Vim, Neovim, VSCodium)
+```
+linux/     i3, polybar, alacritty, rofi, btop, cava, bash, xinit
+windows/   Windows Terminal, PowerShell, Oh My Posh, VSCodium
+shared/    Vim, Neovim, VSCodium settings used on both systems
+scripts/   One installer per platform, plus two shared ones
+```
 
-- **Vim**: `shared/.vim` (colors, fzf, keybinds, lightline, lsp, options,
-  plugins, vimwiki)
-- **Neovim**: `shared/.config/nvim` (lazy.nvim based config)
-- **VSCodium**: `shared/vscodium/user/settings.json` (settings that work on
-  both systems)
+## Scripts
 
-The scripts handle the platform difference:
+| Script | What it does |
+| --- | --- |
+| `linux-packages.sh` | Installs Arch packages with `pacman`, then `fc-cache -fv` |
+| `linux-setup.sh` | Symlinks the Linux configs into `$HOME`, runs the shared setup |
+| `windows-packages.ps1` | Installs tools with `winget`, sets up `delta` and `tldr` |
+| `windows-setup.ps1` | Copies the Windows configs into place, runs the shared setup |
+| `shared-setup.sh` | Symlinks Vim and Neovim into `$HOME` (Linux) |
+| `shared-setup.ps1` | Copies Vim and Neovim into place (Windows) |
 
-| | Vim config | Neovim config | VSCodium settings |
+Linux uses symlinks, so editing the repo edits the live config. Windows uses
+copies, because symlinks there need admin rights.
+
+## Linux
+
+- i3wm with Polybar, Rofi, Alacritty, Btop and Cava
+- Bash (`.bashrc`) and `.xinitrc`
+- Vim, Neovim and VSCodium from `shared/`
+
+## Windows
+
+- Windows Terminal: JetBrainsMono Nerd Font, PowerShell 7 as the default
+  profile, acrylic background at 50% opacity, tabs and title bar hidden
+- PowerShell 7: PSReadLine history predictions, Tab menu complete, `eza` as
+  `ls`, `zoxide` for `z <folder>` jumps
+- Oh My Posh prompt: user@host, path, git branch with dirty markers, `>` turns
+  red after a failed command
+- Windows PowerShell 5.1 gets the same profile minus `eza`
+- `windows/packages.md` lists the versions installed on this machine
+
+The package script also installs six tools:
+
+| Tool | Use |
+| --- | --- |
+| `tldr` | Short examples instead of full manual pages |
+| `bat` | Read files with colours and line numbers |
+| `delta` | Readable diffs, set as git's pager |
+| `fzf` | Fuzzy find among lists and files |
+| `zoxide` | Jump to folders you have visited before |
+| `gh` | Issues and pull requests from the terminal |
+
+## Shared
+
+Vim, Neovim and VSCodium settings work on both systems:
+
+| | Vim | Neovim | VSCodium |
 | --- | --- | --- | --- |
-| Linux | `~/.vim` (symlink) | `~/.config/nvim` (symlink) | `~/.config/VSCodium/User/settings.json` (symlink) |
+| Linux | `~/.vim` | `~/.config/nvim` | `~/.config/VSCodium/User/settings.json` |
 | Windows | `%USERPROFILE%\.vim` | `%LOCALAPPDATA%\nvim` | `%APPDATA%\VSCodium\User\settings.json` |
 
-On Windows, Neovim reads its config from `%LOCALAPPDATA%\nvim`, not `~/.config`,
-so `scripts/shared-setup.ps1` copies it there.
-
-VSCodium needs two keys that only make sense on Windows, so
-`windows/vscodium/user/settings.json` is a full copy of the shared file with
-those keys added at the bottom. When you change one, change the other.
+On Windows, Neovim reads `%LOCALAPPDATA%\nvim`, not `~/.config`. The Windows
+VSCodium settings are the shared file plus two Windows-only keys, so change
+both when you edit one.

@@ -48,7 +48,7 @@ tldr --update
 | gh | 2.103.3 |
 | delta | 0.23.0 |
 
-## Learning tools
+## Tools
 
 - `tldr <command>` short examples instead of the full manual page.
 - `bat <file>` prints a file with syntax colours and line numbers.

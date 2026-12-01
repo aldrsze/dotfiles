@@ -25,7 +25,7 @@ Install-WingetPackage "eza-community.eza"
 Install-WingetPackage "sharkdp.fd"
 Install-WingetPackage "BurntSushi.ripgrep.MSVC"
 
-# Learning tools: short command examples, readable files and diffs,
+# Extra tools: short command examples, readable files and diffs,
 # fuzzy finding, fast folder jumping, GitHub from the terminal.
 Install-WingetPackage "dbrgn.tealdeer"
 Install-WingetPackage "sharkdp.bat"
