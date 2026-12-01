@@ -31,13 +31,15 @@
     {
         "defaults":
         {
-            "elevate": true,
             "font":
             {
                 "builtinGlyphs": false,
                 "face": "JetBrainsMono Nerd Font"
             },
-            "startingDirectory": "%USERPROFILE%"
+            "opacity": 50,
+            "padding": "10",
+            "startingDirectory": "%USERPROFILE%",
+            "useAcrylic": true
         },
         "list":
         [
