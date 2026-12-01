@@ -54,11 +54,16 @@ Install-PSModule "PSCompletions"
 $completionTools = "git", "winget", "oh-my-posh", "eza", "fd", "rg", "bat",
     "fzf", "zoxide", "gh", "delta", "nvim", "dotnet", "pwsh", "opencode", "wt"
 
-Import-Module PSCompletions
-foreach ($tool in $completionTools) {
-    psc add $tool | Out-Null
-}
-
 # Settings the tools need before they are useful.
 git config --global core.pager delta
 tldr --update
+
+# Last, so a broken module cannot stop the install above.
+Import-Module PSCompletions
+if (-not $PSCompletions) {
+    Write-Host "PSCompletions did not load, skipping Tab menus"
+} else {
+    foreach ($tool in $completionTools) {
+        psc add $tool | Out-Null
+    }
+}
