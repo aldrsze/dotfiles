@@ -40,7 +40,7 @@ admin rights. Both move anything they replace to `<name>.bak` first.
 Install:
 
 ```bash
-git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+git clone https://github.com/aldrsze/dotfiles.git ~/dotfiles
 ~/dotfiles/scripts/linux-packages.sh
 ~/dotfiles/scripts/linux-setup.sh
 ```
