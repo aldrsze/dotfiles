@@ -18,13 +18,22 @@ Install-WingetPackage "Microsoft.PowerShell"
 Install-WingetPackage "Microsoft.WindowsTerminal"
 Install-WingetPackage "JanDeDobbeleer.OhMyPosh"
 Install-WingetPackage "DEVCOM.JetBrainsMonoNerdFont"
+Install-WingetPackage "VSCodium.VSCodium"
+Install-WingetPackage "Neovim.Neovim"
+Install-WingetPackage "vim.vim"
 Install-WingetPackage "eza-community.eza"
 Install-WingetPackage "sharkdp.fd"
 Install-WingetPackage "BurntSushi.ripgrep.MSVC"
 
-# Terminal-Icons is a PowerShell module, not a winget package.
-if (Get-Module -ListAvailable -Name Terminal-Icons) {
-    Write-Host "already installed: Terminal-Icons"
-} else {
-    Install-Module Terminal-Icons -Scope CurrentUser -Force
-}
+# Learning tools: short command examples, readable files and diffs,
+# fuzzy finding, fast folder jumping, GitHub from the terminal.
+Install-WingetPackage "dbrgn.tealdeer"
+Install-WingetPackage "sharkdp.bat"
+Install-WingetPackage "junegunn.fzf"
+Install-WingetPackage "ajeetdsouza.zoxide"
+Install-WingetPackage "GitHub.cli"
+Install-WingetPackage "dandavison.delta"
+
+# Settings the tools need before they are useful.
+git config --global core.pager delta
+tldr --update
